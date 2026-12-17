@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brew Space — Specialty Coffee & Creative Co-Working</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#231712',
+            roast: '#3B261E',
+            cream: '#FAF6F0',
+            latte: '#EFE6D8',
+            terracotta: '#C86D51',
+            amberbrew: '#D98A3C'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cream text-espresso font-sans antialiased">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-espresso/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-serif text-2xl font-bold tracking-tight text-espresso">
+        Brew<span class="text-terracotta">Space</span>.
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#tentang" class="hover:text-terracotta transition">Tentang</a>
+        <a href="#menu" class="hover:text-terracotta transition">Menu</a>
+        <a href="#workspace" class="hover:text-terracotta transition">Workspace</a>
+        <a href="#reservasi" class="hover:text-terracotta transition">Reservasi</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button onclick="toggleCart()" class="relative px-3.5 py-2 rounded-full bg-latte text-espresso text-sm font-semibold hover:bg-espresso hover:text-cream transition">
+          Pesanan (<span id="cart-count">0</span>)
+        </button>
+        <button onclick="downloadSourceCode()" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-terracotta text-white text-sm font-semibold hover:bg-roast transition">
+          Download HTML
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="tentang" class="relative overflow-hidden py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-semibold uppercase tracking-wider mb-4">
+          Specialty Coffee & Productivity Hub
+        </span>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+          Seduh Ide Terbaikmu di Setiap Cangkir.
+        </h1>
+        <p class="text-espresso/75 text-base sm:text-lg leading-relaxed mb-8">
+          Perpaduan biji kopi pilihan Nusantara sangrai harian dengan ruang kerja tenang berkecepatan Wi-Fi 300 Mbps, stopkontak di setiap meja, dan pencahayaan hangat.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#reservasi" class="px-6 py-3.5 rounded-full bg-espresso text-cream font-semibold text-sm hover:bg-terracotta transition">
+            Booking Meja Sekarang
+          </a>
+          <a href="#menu" class="px-6 py-3.5 rounded-full border border-espresso/25 text-espresso font-semibold text-sm hover:border-espresso transition">
+            Lihat Daftar Menu
+          </a>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl bg-roast">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80" alt="Suasana Kafe Brew Space" class="w-full h-full object-cover opacity-90" />
+        </div>
+        <div class="absolute -bottom-5 -left-5 bg-cream p-5 rounded-2xl shadow-xl border border-espresso/10 hidden sm:block">
+          <p class="text-xs text-espresso/60 uppercase font-semibold">Jam Operasional</p>
+          <p class="font-serif text-lg font-bold text-espresso">07.00 – 23.00 WIB</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="py-16 bg-latte/50 border-y border-espresso/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-2">Menu Kurasi Harian</h2>
+          <p class="text-espresso/70 text-sm sm:text-base">Pilih minuman dan camilan untuk menemani sesi kerja Anda.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="menu-filters">
+          <button onclick="filterMenu('all', this)" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-espresso text-cream">Semua</button>
+          <button onclick="filterMenu('coffee', this)" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-cream text-espresso border border-espresso/15">Kopi Spesialti</button>
+          <button onclick="filterMenu('non-coffee', this)" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-cream text-espresso border border-espresso/15">Non-Kopi</button>
+          <button onclick="filterMenu('food', this)" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-cream text-espresso border border-espresso/15">Makanan & Camilan</button>
+        </div>
+      </div>
+
+      <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Workspace Packages -->
+  <section id="workspace" class="py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-3">Paket Ruang Kerja</h2>
+        <p class="text-espresso/70 text-sm sm:text-base">Fleksibel untuk pekerja lepas, tim kecil, hingga rapat klien.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-7 rounded-3xl bg-cream border border-espresso/15 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Individu</span>
+            <h3 class="font-serif text-2xl font-bold mt-1 mb-2">Daily Pass</h3>
+            <p class="text-2xl font-bold mb-4">Rp 65.000 <span class="text-xs font-normal text-espresso/60">/ hari</span></p>
+            <ul class="space-y-2.5 text-sm text-espresso/80 mb-6">
+              <li>• Akses meja kerja zona fokus (8 jam)</li>
+              <li>• Gratis 1 Manual Brew / Es Kopi Susu</li>
+              <li>• Wi-Fi Dedicated 300 Mbps & Stopkontak</li>
+            </ul>
+          </div>
+          <button onclick="selectPackage('Daily Pass')" class="w-full py-3 rounded-xl border border-espresso font-semibold text-sm hover:bg-espresso hover:text-cream transition">
+            Pilih Daily Pass
+          </button>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-espresso text-cream shadow-xl flex flex-col justify-between relative">
+          <span class="absolute top-5 right-5 px-3 py-1 rounded-full bg-terracotta text-[11px] font-bold uppercase">Terpopuler</span>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amberbrew">Fokus Ekstra</span>
+            <h3 class="font-serif text-2xl font-bold mt-1 mb-2">Private Booth</h3>
+            <p class="text-2xl font-bold mb-4">Rp 120.000 <span class="text-xs font-normal text-cream/60">/ 4 jam</span></p>
+            <ul class="space-y-2.5 text-sm text-cream/85 mb-6">
+              <li>• Bilik kedap suara untuk panggilan video</li>
+              <li>• Gratis 1 Minuman Spesialti + 1 Croissant</li>
+              <li>• Monitor eksternal 24 inci (opsional)</li>
+            </ul>
+          </div>
+          <button onclick="selectPackage('Private Booth')" class="w-full py-3 rounded-xl bg-terracotta text-white font-semibold text-sm hover:bg-amberbrew transition">
+            Pilih Private Booth
+          </button>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-cream border border-espresso/15 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Tim & Rapat</span>
+            <h3 class="font-serif text-2xl font-bold mt-1 mb-2">Meeting Room</h3>
+            <p class="text-2xl font-bold mb-4">Rp 350.000 <span class="text-xs font-normal text-espresso/60">/ 3 jam</span></p>
+            <ul class="space-y-2.5 text-sm text-espresso/80 mb-6">
+              <li>• Kapasitas hingga 8 orang</li>
+              <li>• Smart TV 55", Papan Tulis & HDMI</li>
+              <li>• Termasuk 1 Pitcher Cold Brew & Snack</li>
+            </ul>
+          </div>
+          <button onclick="selectPackage('Meeting Room')" class="w-full py-3 rounded-xl border border-espresso font-semibold text-sm hover:bg-espresso hover:text-cream transition">
+            Pilih Meeting Room
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation Form -->
+  <section id="reservasi" class="py-16 bg-latte/50 border-t border-espresso/10">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="bg-cream p-8 sm:p-10 rounded-3xl border border-espresso/10 shadow-lg">
+        <h2 class="font-serif text-3xl font-bold mb-2">Reservasi Tempat & Pre-Order</h2>
+        <p class="text-espresso/70 text-sm mb-6">Amankan meja pilihan Anda sebelum tiba di lokasi.</p>
+
+        <form onsubmit="submitReservation(event)" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase mb-1.5">Nama Lengkap</label>
+              <input type="text" id="res-name" required placeholder="Contoh: Raka Pratama" class="w-full px-4 py-3 rounded-xl bg-latte/40 border border-espresso/15 text-sm focus:outline-none focus:border-terracotta" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase mb-1.5">Paket Ruang</label>
+              <select id="res-package" class="w-full px-4 py-3 rounded-xl bg-latte/40 border border-espresso/15 text-sm focus:outline-none focus:border-terracotta">
+                <option value="Reguler Cafe Table">Reguler Cafe Table (Gratis)</option>
+                <option value="Daily Pass">Daily Pass (Rp 65.000)</option>
+                <option value="Private Booth">Private Booth (Rp 120.000)</option>
+                <option value="Meeting Room">Meeting Room (Rp 350.000)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase mb-1.5">Tanggal Kedatangan</label>
+              <input type="date" id="res-date" required class="w-full px-4 py-3 rounded-xl bg-latte/40 border border-espresso/15 text-sm focus:outline-none focus:border-terracotta" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase mb-1.5">Jam Mulai</label>
+              <input type="time" id="res-time" required value="09:00" class="w-full px-4 py-3 rounded-xl bg-latte/40 border border-espresso/15 text-sm focus:outline-none focus:border-terracotta" />
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-latte/60 text-xs text-espresso/80 flex justify-between items-center">
+            <span>Pre-order Menu Terlampir:</span>
+            <strong id="form-cart-summary">0 item (Rp 0)</strong>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-espresso text-cream font-semibold text-sm hover:bg-terracotta transition">
+            Konfirmasi Reservasi
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-espresso text-cream/80 py-10 text-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div>
+        <span class="font-serif text-xl font-bold text-cream">Brew<span class="text-terracotta">Space</span>.</span>
+        <p class="text-xs text-cream/60 mt-1">Jl. Kopi Nusantara No. 42 • Buka Setiap Hari 07.00 – 23.00</p>
+      </div>
+      <button onclick="downloadSourceCode()" class="px-4 py-2 rounded-full bg-cream/10 hover:bg-terracotta text-cream text-xs font-semibold transition">
+        Unduh File HTML Website Ini
+      </button>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-espresso/50 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-cream p-6 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-espresso/10">
+          <h3 class="font-serif text-xl font-bold">Rincian Pre-Order</h3>
+          <button onclick="toggleCart()" class="text-sm font-semibold text-espresso/60 hover:text-espresso">Tutup ✕</button>
+        </div>
+        <div id="cart-items" class="py-4 space-y-3 max-h-[60vh] overflow-y-auto text-sm"></div>
+      </div>
+      <div class="pt-4 border-t border-espresso/10">
+        <div class="flex justify-between font-bold text-base mb-4">
+          <span>Total Estimasi</span>
+          <span id="cart-total">Rp 0</span>
+        </div>
+        <a href="#reservasi" onclick="toggleCart()" class="block text-center w-full py-3 rounded-xl bg-terracotta text-white font-semibold text-sm hover:bg-espresso transition">
+          Lanjut ke Reservasi
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Confirmation Modal -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/60">
+    <div class="bg-cream max-w-md w-full p-7 rounded-3xl text-center shadow-2xl">
+      <div class="w-12 h-12 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center mx-auto mb-4 text-xl font-bold">✓</div>
+      <h3 class="font-serif text-2xl font-bold mb-2">Reservasi Berhasil!</h3>
+      <p id="modal-detail" class="text-sm text-espresso/75 mb-4"></p>
+      <div class="p-3 rounded-xl bg-latte font-mono text-sm font-bold tracking-wider mb-6" id="booking-code"></div>
+      <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-espresso text-cream font-semibold text-sm">Selesai</button>
+    </div>
+  </div>
+
+  <script>
+    const menuData = [
+      { id: 1, name: 'Brew Space Signature Palm Latte', category: 'coffee', price: 32000, desc: 'Espresso house blend dengan gula aren organik dan susu creamy.' },
+      { id: 2, name: 'V60 Single Origin Gayo Wine', category: 'coffee', price: 35000, desc: 'Seduhan manual dengan aroma buah beri fermentasi dan cokelat hitam.' },
+      { id: 3, name: 'Japanese Iced Pour Over', category: 'coffee', price: 34000, desc: 'Kopi filter
